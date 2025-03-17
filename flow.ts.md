@@ -1,4 +1,4 @@
-Voici une documentation en Markdown pour la bibliothèque de flow :
+[Voir le fichier flow.ts](https://github.com/jerome-dm/helpers/blob/main/flow.ts)
 
 # Flow
 
