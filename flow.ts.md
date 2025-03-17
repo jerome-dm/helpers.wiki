@@ -1,10 +1,10 @@
-[Voir le fichier flow.ts](https://github.com/jerome-dm/helpers/blob/main/flow.ts)
-
 # Flow
 
-Une bibliothèque de chaînage fonctionnel pour TypeScript permettant de manipuler des données de manière élégante, avec support des opérations synchrones et asynchrones.
+Une librairie de chaînage fonctionnel pour TypeScript permettant de manipuler des données de manière élégante, avec support des opérations synchrones et asynchrones.
 
 ## Installation
+
+Copier le fichier [flow.ts](https://github.com/jerome-dm/helpers/blob/main/flow.ts) dans votre codebase
 
 ```typescript
 import { flow } from './flow'
