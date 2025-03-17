@@ -93,3 +93,129 @@ interface FlowInterface<T, IsAsync extends boolean> {
   when(condition: boolean | ((value: T) => boolean), thenFn: ((value: T) => T | Promise<T>), elseFn?: ((value: T) => T | Promise<T>)): Flow<T, IsAsync>
 }
 ```
+# Exemples d'utilisation de Flow
+
+## Utilisation basique
+
+```typescript
+// Transformation simple
+flow(5)
+  .pipe(x => x * 2)
+  .get() // 10
+
+// Chaînage de transformations
+flow('hello')
+  .pipe(s => s.toUpperCase())
+  .pipe(s => `${s}!`)
+  .get() // 'HELLO!'
+```
+
+## Gestion async/await
+
+```typescript
+// Avec Promise
+await flow(Promise.resolve(42))
+  .pipe(x => x + 1)
+  .get() // 43
+
+// Avec delay
+await flow(10)
+  .delay(1000)
+  .pipe(x => x * 2)
+  .get() // 20 après 1 seconde
+```
+
+## Méthodes utilitaires
+
+```typescript
+// tap pour debug
+flow([1, 2, 3])
+  .tap(console.log) // affiche [1, 2, 3]
+  .get()
+
+// map sur collection
+flow([1, 2, 3])
+  .map(x => x * 2)
+  .get() // [2, 4, 6]
+
+// filter
+flow([1, 2, 3, 4])
+  .filter(x => x % 2 === 0)
+  .get() // [2, 4]
+```
+
+## Gestion d'erreurs
+
+```typescript
+// Avec catch
+flow(Promise.reject(new Error('Oups')))
+  .catch(error => console.error(error))
+  .get() // undefined
+
+// Avec retry
+flow(async () => {
+  throw new Error('Tentative échouée')
+})
+.retry(3)
+.get() // Réessaie 3 fois
+```
+
+## Conditions
+
+```typescript
+// when avec condition booléenne
+flow(5)
+  .when(true, x => x * 2, x => x / 2)
+  .get() // 10
+
+// when avec prédicat
+flow(42)
+  .when(
+    x => x > 40,
+    x => x + 10,
+    x => x - 10
+  )
+  .get() // 52
+```
+
+## Variables spéciales
+
+```typescript
+// Accès à la valeur courante
+flow(5)
+  .pipe(() => flow.$ as number * 2)
+  .get() // 10
+
+// Retour valeur originale
+flow(5)
+  .pipe(x => x * 2, flow.$orig)
+  .get() // 5
+
+// Retour des deux valeurs
+flow(5)
+  .pipe(x => x * 2, flow.$both)
+  .get() // [10, 5]
+```
+
+## Contexte personnalisé
+
+```typescript
+// Avec this personnalisé
+const ctx = { multiplier: 2 }
+flow(5)
+  .pipe(
+    function (this: typeof ctx, x: number) {
+      return x * this.multiplier
+    },
+    { this: ctx }
+  )
+  .get() // 10
+
+// Avec args personnalisés
+flow(5)
+  .pipe(
+    (x: number, y: number) => x * y,
+    { args: [5, 2] }
+  )
+  .get() // 10
+```
