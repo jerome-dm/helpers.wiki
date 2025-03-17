@@ -7,6 +7,8 @@ Une collection d'utilitaires pour manipuler le DOM en TypeScript.
 npm i clsx tailwind-merge
 ```
 
+Copier le fichier [dom.ts](https://github.com/jerome-dm/helpers/blob/main/dom.ts) dans votre codebase
+
 ```typescript
 import { createElement, createTooltip, merge } from './dom'
 ```
