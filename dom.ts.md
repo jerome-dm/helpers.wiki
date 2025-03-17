@@ -3,6 +3,9 @@
 Une collection d'utilitaires pour manipuler le DOM en TypeScript.
 
 ## Installation
+```bash
+npm i clsx tailwind-merge
+```
 
 ```typescript
 import { createElement, createTooltip, merge } from './dom'
