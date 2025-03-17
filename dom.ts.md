@@ -20,12 +20,12 @@ import { createElement, createTooltip, merge } from './dom'
 Crée un élément HTML avec des attributs et un contenu optionnel.
 
 ```typescript
-createElement(tag: string, attributes?: Attributes, content?: string|Element): HTMLElement
+createElement<T = HTMLElement>(tag: string, attributes: Attributes = {}, content?: string|Element): T
 ```
 
 **Exemple :**
 ```typescript
-const button = createElement('button', {
+const button = createElement<HTMLButtonElement>('button', {
   class: 'btn',
   disabled: true
 }, 'Cliquez-moi')
